@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setter – Support &amp; Privacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain-spoken, trustworthy — a small app being honest about data.
+   IDEA: the app's own icon — three stacked weight plates — as the page's spine.
+   PICTURE: large stacked plates on the charcoal hero, echoing the app icon.
+   COLOUR and TYPE: charcoal ground, plate orange / indigo / gold; Outfit headings, Inter body.
+   LAYOUT: hero band, section links, Support (contact + FAQ), Privacy policy as a calm document. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17181b,#eceef1);--muted:light-dark(#5b616b,#a3a9b3);--line:light-dark(#e4e6ea,#2a2d33);--card:light-dark(#f6f7f9,#1b1d21);--hero:#16171a;--o:#F26522;--i:#4B0082;--g:#F5A524;--link:light-dark(#c24a0f,#ff9a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:var(--link)}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,18px)}
+.hero{background:var(--hero);color:#f3f4f6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(40px,7vw,64px);font-weight:800;letter-spacing:-.01em}
+.hero p{color:#c3c7ce;font-size:18px;max-width:34ch;margin:14px 0 22px}
+.pill{display:inline-block;border:1px solid #3a3d44;border-radius:999px;padding:8px 16px;font-size:14px;color:#e6e7ea}
+.plates{width:100%;max-width:300px;justify-self:center}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav.scroll .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+section{padding:clamp(32px,5vw,56px) 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+h3{font-size:19px;margin:28px 0 6px}
+p,li{max-width:68ch}
+.muted{color:var(--muted)}
+.contact{background:var(--card);border-radius:16px;padding:20px 22px;margin:18px 0 8px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.contact strong{font-size:18px}
+.todo{background:var(--g);color:#1a1300;padding:1px 6px;border-radius:4px;font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
+details p{margin-top:0}
+ul{padding-left:1.2em}li{margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:1px}
+footer{padding:28px 0 48px;font-size:14px}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.plates{max-width:220px;order:-1}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Setter</h1>
+      <p>Plan your training, log every set, and see your progress — a fitness companion for iPhone.</p>
+      <span class="pill">Coming soon to the App Store</span>
+    </div>
+    <svg class="plates" viewBox="0 0 300 260" role="img" aria-label="Setter icon: three stacked weight plates">
+      <rect x="0" y="0" width="300" height="260" rx="56" fill="#202126"/>
+      <rect x="112" y="52" width="76" height="34" rx="9" fill="#F26522"/>
+      <rect x="112" y="52" width="76" height="9" rx="4" fill="#ffffff" opacity=".18"/>
+      <rect x="72" y="104" width="156" height="40" rx="10" fill="#4B0082"/>
+      <rect x="72" y="104" width="156" height="10" rx="5" fill="#ffffff" opacity=".14"/>
+      <rect x="36" y="162" width="228" height="46" rx="11" fill="#F5A524"/>
+      <rect x="36" y="162" width="228" height="11" rx="5" fill="#ffffff" opacity=".2"/>
+      <rect x="36" y="200" width="228" height="8" rx="4" fill="#000" opacity=".15"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><div class="wrap">
+  <a href="#support">Support</a><a href="#faq">Common questions</a><a href="#privacy">Privacy policy</a>
+</div></nav>
+
+<main class="wrap">
+<section id="support">
+  <h2>Support</h2>
+  <p>Questions, bugs, or ideas? Get in touch and we'll reply as soon as we can, usually within two business days.</p>
+  <div class="contact"><strong>Email</strong> <a href="mailto:support@setter.fit">support@setter.fit</a></div>
+  <p class="muted">When reporting a problem, it helps to include your iPhone model, iOS version, and the app version (shown at the bottom of Settings in the app).</p>
+</section>
+
+<section id="faq">
+  <h2>Common questions</h2>
+  <details><summary>Will I lose my data when I update the app?</summary>
+    <p>No. Updates keep your workouts, logs, settings and profile. Your data is only removed if you delete the app from your iPhone or delete your user inside the app. There is no cloud account, so your data also stays on the phone you use — it is included in your iPhone's own backups.</p></details>
+  <details><summary>My steps or Apple Watch workouts don't show up.</summary>
+    <p>Open the app's Settings → Apple Health &amp; Watch and tap Connect, then allow access on Apple's Health screen. If you turned access off earlier, open the iPhone Settings app → Health → Data Access &amp; Devices → Setter and turn the categories back on.</p></details>
+  <details><summary>The rest timer alarm isn't loud enough or doesn't play.</summary>
+    <p>While the app is open, the alarm plays even with the silent switch on, through your headphones or speaker, using your media volume. If the phone is locked or you're in another app, iOS plays a notification sound instead, and the silent switch mutes those. Make sure notifications are allowed for the app in iPhone Settings.</p></details>
+  <details><summary>Voice logging doesn't start.</summary>
+    <p>Voice logging needs microphone and speech recognition access. Turn both on in the iPhone Settings app → Privacy &amp; Security → Microphone and Speech Recognition.</p></details>
+  <details><summary>How do I restore a purchase?</summary>
+    <p>Purchases are handled by Apple. In the app, open Settings and tap Restore Purchases while signed in with the same Apple Account you used to buy.</p></details>
+</section>
+
+<section id="privacy">
+  <h2>Privacy policy</h2>
+  <p class="muted">Effective December 1, 2026</p>
+  <p><strong>The short version:</strong> Setter has no accounts and no servers that store your information. What you enter stays on your iPhone. We don't sell your data, we don't run advertising trackers or analytics, and Apple Health data is never used for advertising.</p>
+
+  <h3>Information you enter</h3>
+  <p>To build your plan the app asks for details such as your name, age, sex, height, weight, body fat, goals, training experience, available equipment, injuries, and food preferences or allergies. It also stores the workouts, meals, measurements and notes you log. All of this is saved only on your device, in the app's own storage, and is included in your iPhone's backups if you use them.</p>
+
+  <h3>Apple Health and Apple Watch</h3>
+  <p>If you choose to connect Apple Health, the app reads your daily step counts and workouts recorded by your Apple Watch or other apps (with their duration, distance, energy burned and heart rate) so it can show them alongside your training. If you allow it, the app also saves your strength workouts to Apple Health. Health data is used only to show you your own activity inside the app. It is never sold, shared with third parties, or used for advertising or marketing. You can change or remove this access at any time in the iPhone Settings app → Health → Data Access &amp; Devices.</p>
+
+  <h3>Camera and photos</h3>
+  <p>If you add progress photos or a profile picture, the app uses the camera or your photo library only when you choose to. Photos are stored on your device and are not uploaded anywhere.</p>
+
+  <h3>Microphone and speech recognition</h3>
+  <p>Voice logging uses the microphone and Apple's speech recognition to turn what you say into text. Apple may process the audio on its servers to do this, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Setter does not keep recordings; only the resulting text is used to fill in your log.</p>
+
+  <h3>Weather</h3>
+  <p>If live weather is on, the app asks the Norwegian Meteorological Institute (MET Norway, api.met.no) for the forecast at the approximate coordinates of the city you picked in the app. It does not use your device's GPS location, and no personal information is sent. Like any web service, MET Norway receives your device's IP address with the request. You can turn live weather off in the app's Settings.</p>
+
+  <h3>Notifications</h3>
+  <p>Rest timer alerts are scheduled on your iPhone. They are not sent through any server.</p>
+
+  <h3>Purchases</h3>
+  <p>Purchases are processed by Apple through the App Store. We do not receive your payment details.</p>
+
+  <h3>Sharing</h3>
+  <p>We do not sell, rent, or share your personal information. Because your data never leaves your device (apart from the services described above), we have no copy of it.</p>
+
+  <h3>Deleting your data</h3>
+  <p>You can delete a profile and all of its data inside the app (Settings → Delete this user). Deleting the app from your iPhone removes all of its data. Since we don't hold a copy, deleted data cannot be recovered.</p>
+
+  <h3>Children</h3>
+  <p>Setter is not directed at children under 13, and we do not knowingly collect information from them.</p>
+
+  <h3>Changes</h3>
+  <p>If this policy changes, we'll update this page and the date above. Significant changes will also be noted in the app.</p>
+
+  <h3>Contact</h3>
+  <p>Questions about privacy: <a href="mailto:support@setter.fit">support@setter.fit</a></p>
+</section>
+</main>
+
+<footer class="wrap muted">
+  <span class="dot" style="background:var(--o)"></span><span class="dot" style="background:var(--i)"></span><span class="dot" style="background:var(--g)"></span>
+  © 2026 Alex Gayl · Weather data from MET Norway (CC BY 4.0)
+</footer>
+</body>
+</html>
