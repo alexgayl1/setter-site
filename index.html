@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Setter – Support &amp; Privacy</title>
+<title>Setter: Workout Log for iPhone – Plate Calculator, Voice Logging, No Subscription</title>
+<meta name="description" content="Setter is a workout log for iPhone: plan your training, log sets by tap or voice, see exactly what plates to load, and track PRs and macros. No account, no ads, no subscription.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +27,9 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;m
 .hero p{color:#c3c7ce;font-size:18px;max-width:34ch;margin:14px 0 22px}
 .get{display:inline-block;background:#F5A524;color:#141008;font-weight:700;border-radius:999px;padding:12px 22px;font-size:16px;text-decoration:none}.get:hover{filter:brightness(1.08)}
 .pill{display:inline-block;border:1px solid #3a3d44;border-radius:999px;padding:8px 16px;font-size:14px;color:#e6e7ea}
+.shots{background:var(--hero);padding:0 0 clamp(36px,6vw,64px)}
+.shots-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,18px) 12px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.shots-row img{flex:none;width:clamp(200px,24vw,260px);height:auto;border-radius:22px;scroll-snap-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .plates{width:100%;max-width:300px;justify-self:center}
 nav.scroll{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
 nav.scroll .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
@@ -68,6 +72,17 @@ footer{padding:28px 0 48px;font-size:14px}
     </svg>
   </div>
 </header>
+
+<div class="shots" aria-label="App screenshots">
+  <div class="shots-row">
+    <img src="img/setter-1.jpg" width="560" height="1218" alt="Home screen: your week at a glance, with workouts, food and streaks on one screen" loading="eager">
+    <img src="img/setter-2.jpg" width="560" height="1218" alt="Logging a set: last time's numbers ready to beat" loading="eager">
+    <img src="img/setter-3.jpg" width="560" height="1218" alt="Voice logging: say bench 185 for 8 and it's logged" loading="lazy">
+    <img src="img/setter-4.jpg" width="560" height="1218" alt="Sets per muscle each week" loading="lazy">
+    <img src="img/setter-5.jpg" width="560" height="1218" alt="Live body map of the muscles you trained this week" loading="lazy">
+    <img src="img/setter-6.jpg" width="560" height="1218" alt="Nutrition: calories, protein and one-tap favorites" loading="lazy">
+  </div>
+</div>
 
 <nav class="scroll" aria-label="Sections"><div class="wrap">
   <a href="#support">Support</a><a href="#faq">Common questions</a><a href="#privacy">Privacy policy</a>
