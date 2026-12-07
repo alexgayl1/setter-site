@@ -27,9 +27,19 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;m
 .hero p{color:#c3c7ce;font-size:18px;max-width:34ch;margin:14px 0 22px}
 .get{display:inline-block;background:#F5A524;color:#141008;font-weight:700;border-radius:999px;padding:12px 22px;font-size:16px;text-decoration:none}.get:hover{filter:brightness(1.08)}
 .pill{display:inline-block;border:1px solid #3a3d44;border-radius:999px;padding:8px 16px;font-size:14px;color:#e6e7ea}
-.shots{background:var(--hero);padding:0 0 clamp(36px,6vw,64px)}
-.shots-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,18px) 12px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
-.shots-row img{flex:none;width:clamp(200px,24vw,260px);height:auto;border-radius:22px;scroll-snap-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero-grid{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(24px,4vw,48px)}
+.hero .hero-grid{display:grid}
+.mark{width:56px;height:auto;display:block;margin-bottom:14px}
+.fine{font-size:14px!important;color:#9ea3ab!important;margin:12px 0 0!important}
+.trio{position:relative;display:flex;justify-content:center;align-items:center;min-height:440px}
+.trio img{border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.45);height:auto}
+.trio .mid{width:min(250px,42%);position:relative;z-index:2}
+.trio .side{width:min(200px,34%);opacity:.9}
+.trio .l{margin-right:-34px;transform:rotate(-4deg)}
+.trio .r{margin-left:-34px;transform:rotate(4deg)}
+.hero .more{max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start;padding-top:0;padding-bottom:clamp(40px,6vw,72px)}
+.more img{width:100%;max-width:240px;height:auto;justify-self:center;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media(max-width:720px){.hero .hero-grid{grid-template-columns:1fr}.trio{min-height:0}.hero .more{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.more img{flex:none;width:62%;scroll-snap-align:center}}
 .plates{width:100%;max-width:300px;justify-self:center}
 nav.scroll{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
 nav.scroll .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
@@ -54,35 +64,27 @@ footer{padding:28px 0 48px;font-size:14px}
 </head>
 <body>
 <header class="hero">
-  <div class="wrap">
-    <div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <svg class="mark" viewBox="0 0 300 260" aria-hidden="true"><rect x="0" y="0" width="300" height="260" rx="56" fill="#202126"/><rect x="112" y="52" width="76" height="34" rx="9" fill="#F26522"/><rect x="72" y="104" width="156" height="40" rx="10" fill="#4B0082"/><rect x="36" y="162" width="228" height="46" rx="11" fill="#F5A524"/></svg>
       <h1>Setter<sup style="font-size:.35em;font-weight:600;vertical-align:super;margin-left:2px">™</sup></h1>
       <p>Plan your training, log every set, and see your progress — a fitness companion for iPhone.</p>
       <a class="get" href="https://apps.apple.com/us/app/id6841107597">Get Setter on the App Store ›</a>
+      <p class="fine">Free 14-day trial · then $4.99 once · no subscription</p>
     </div>
-    <svg class="plates" viewBox="0 0 300 260" role="img" aria-label="Setter icon: three stacked weight plates">
-      <rect x="0" y="0" width="300" height="260" rx="56" fill="#202126"/>
-      <rect x="112" y="52" width="76" height="34" rx="9" fill="#F26522"/>
-      <rect x="112" y="52" width="76" height="9" rx="4" fill="#ffffff" opacity=".18"/>
-      <rect x="72" y="104" width="156" height="40" rx="10" fill="#4B0082"/>
-      <rect x="72" y="104" width="156" height="10" rx="5" fill="#ffffff" opacity=".14"/>
-      <rect x="36" y="162" width="228" height="46" rx="11" fill="#F5A524"/>
-      <rect x="36" y="162" width="228" height="11" rx="5" fill="#ffffff" opacity=".2"/>
-      <rect x="36" y="200" width="228" height="8" rx="4" fill="#000" opacity=".15"/>
-    </svg>
+    <div class="trio" aria-label="App screenshots">
+      <img class="side l" src="img/setter-2.jpg" width="560" height="1218" alt="Logging a set: last time's numbers ready to beat">
+      <img class="mid" src="img/setter-1.jpg" width="560" height="1218" alt="Home screen: your week at a glance">
+      <img class="side r" src="img/setter-3.jpg" width="560" height="1218" alt="Voice logging: say bench 185 for 8 and it's logged">
+    </div>
+  </div>
+  <div class="wrap more">
+    <img src="img/setter-4.jpg" width="560" height="1218" alt="Sets per muscle each week" loading="lazy">
+    <img src="img/setter-5.jpg" width="560" height="1218" alt="Live body map of the muscles you trained" loading="lazy">
+    <img src="img/setter-6.jpg" width="560" height="1218" alt="Nutrition: calories, protein and one-tap favorites" loading="lazy">
   </div>
 </header>
 
-<div class="shots" aria-label="App screenshots">
-  <div class="shots-row">
-    <img src="img/setter-1.jpg" width="560" height="1218" alt="Home screen: your week at a glance, with workouts, food and streaks on one screen" loading="eager">
-    <img src="img/setter-2.jpg" width="560" height="1218" alt="Logging a set: last time's numbers ready to beat" loading="eager">
-    <img src="img/setter-3.jpg" width="560" height="1218" alt="Voice logging: say bench 185 for 8 and it's logged" loading="lazy">
-    <img src="img/setter-4.jpg" width="560" height="1218" alt="Sets per muscle each week" loading="lazy">
-    <img src="img/setter-5.jpg" width="560" height="1218" alt="Live body map of the muscles you trained this week" loading="lazy">
-    <img src="img/setter-6.jpg" width="560" height="1218" alt="Nutrition: calories, protein and one-tap favorites" loading="lazy">
-  </div>
-</div>
 
 <nav class="scroll" aria-label="Sections"><div class="wrap">
   <a href="#support">Support</a><a href="#faq">Common questions</a><a href="#privacy">Privacy policy</a>
